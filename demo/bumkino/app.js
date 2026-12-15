@@ -32,6 +32,30 @@
       s: 'Карьераа дуусгах гэж буй боксчин охиныхоо эмчилгээний төлөө сүүлчийн тулаандаа гарна.' },
     { id: 3, t: '4н настай охины бэлэг', g: 'Гэр бүл', d: '1 ц 33 мин', p: 2900,
       s: 'Дөрвөн настай охин аавыгаа олохоор ганцаараа хот руу явна. Гартаа атгасан жижигхэн бэлэг нь хатуу ширүүн бизнесмэний амьдралыг өөрчилнө.' },
+    { id: 190, t: 'Сүүлчийн захидал', g: 'Драм', d: '1 ц 43 мин', p: 2900,
+      s: 'Тавин жил хадгалсан хайрын захидлаа өвгөн эцэст нь илгээхээр шийднэ. Хаягийн дагуу очсон ач охинд нь гэнэтийн түүх хүлээж байлаа.' },
+    { id: 189, t: 'Захирлын туслах', g: 'Романтик', d: '1 ц 40 мин', p: 2900,
+      s: 'Анхны ажлын өдрөө кофе асгачихсан бүсгүй компанийн хамгийн хатуу захирлын хувийн туслах болж томилогдоно.' },
+    { id: 188, t: 'Шөнийн такси', g: 'Нууцлаг', d: '1 ц 34 мин', p: 2900,
+      s: 'Шөнийн таксины жолооч нэгэн зорчигчийг хотын захаас авна. Зорчигч хаашаа явахаа хэлэхгүй, харин жолоочийн нэрийг мэдэж байв.' },
+    { id: 187, t: 'Цагаан чонын хөндий', g: 'Түүхэн', d: '2 ц 12 мин', p: 3500, banner: 'b187',
+      s: 'Нүүдэлчдийн отгон хүү цасан хөндийд цагаан чоно дагуулан овгоо аврахаар замд гарна. Түүнийг хүлээж буй дайсан бол өөрийн төрсөн ах нь.' },
+    { id: 186, t: 'Ихэр хүүхдүүд', g: 'Гэр бүл', d: '1 ц 30 мин', p: 2900,
+      s: 'Ганц бие аав ихэр хүүгээ өсгөхийн тулд гурван ажил хийнэ. Нэг өдөр хүүхдүүдийн ээж нь үүдэнд ирж зогсоно.' },
+    { id: 185, t: 'Буцаж ирсэн бэр', g: 'Драм', d: '1 ц 49 мин', p: 2900, banner: 'b185', feat: true,
+      s: 'Хадам ээж нь хөөж гаргасан бэр таван жилийн дараа тэдний компанийн шинэ эзэн болж эргэн ирнэ.' },
+    { id: 184, t: 'Хуурамч сүйт залуу', g: 'Романтик', d: '1 ц 36 мин', p: 2900,
+      s: 'Найзынхаа хуриманд ганцаараа очихгүйн тулд бүсгүй танихгүй залууг сүйт залуу болж өгөхийг гуйна. Нэг өдрийн тоглоом нэг жил үргэлжилнэ.' },
+    { id: 183, t: 'Арван гурав дахь давхар', g: 'Нууцлаг', d: '1 ц 38 мин', p: 2900,
+      s: 'Шөнийн ээлжинд үлдсэн ажилтан бүсгүйг лифт байхгүй давхарт аваачна. Тэнд түүний нэртэй ширээ хүлээж байлаа.' },
+    { id: 182, t: 'Хааны охины гэрлэлт', g: 'Түүхэн', d: '2 ц 06 мин', p: 2900,
+      s: 'Хоёр улсын эвийг хадгалахын тулд гүнж танихгүй хаанд хадамд гарах ёстой. Харин түүнийг дагалдан явсан жанжин өөр сэтгэлтэй.' },
+    { id: 181, t: 'Хар бүсийн өшөө', g: 'Тулаант', d: '1 ц 41 мин', p: 2900,
+      s: 'Багшийнхаа дэвжээг булаалгасан шавь бороотой гудамжинд ганцаараа хариугаа авахаар шийднэ.' },
+    { id: 180, t: 'Ээжийн гарын хоол', g: 'Гэр бүл', d: '1 ц 32 мин', p: 2900,
+      s: 'Хүүхдүүд нь өсөж том болоод тарсан ээж жил бүрийн шинийн нэгэнд бүгдийг нэг ширээнд цуглуулахыг хичээнэ. Энэ жил нэг сандал хоосон үлдэнэ.' },
+    { id: 179, t: 'Миний нууц хамгаалагч', g: 'Романтик', d: '1 ц 45 мин', p: 2900, banner: 'b179', feat: true,
+      s: 'Амь насанд нь заналхийлсэн захидал ирсний дараа залуу захиралд чимээгүй хамгаалагч томилогдоно. Тэр хүн бүсгүйн хүүхэд насны нууцыг мэддэг байв.' },
     { id: 165, t: 'Улаан коридор', g: 'Триллер', d: '1 ц 49 мин', p: 3900, adult: true, img: 901,
       s: 'Зочид буудлын улаан гэрэлтэй коридорт эхэлсэн танил хоёр хүнийг аюултай тоглоом руу татна.' },
     { id: 164, t: 'Шөнө дундын хундага', g: 'Драм', d: '1 ц 42 мин', p: 3900, adult: true, img: 902,
@@ -39,9 +63,14 @@
     { id: 163, t: 'Хос амьдрал', g: 'Нууцлаг', d: '1 ц 51 мин', p: 3900, adult: true, img: 903,
       s: 'Өдөр нь эелдэг хосууд, шөнө нь бие биенээсээ нууцтай хоёр хүн.' },
     { id: 162, t: 'Сүүлчийн бүжиг', g: 'Романтик', d: '1 ц 37 мин', p: 3900, adult: true, img: 904,
-      s: 'Хаагдах гэж буй жазз баарны сүүлчийн шөнө хоёр танихгүй хүний түүх.' }
+      s: 'Хаагдах гэж буй жазз баарны сүүлчийн шөнө хоёр танихгүй хүний түүх.' },
+    { id: 161, t: 'Нууц өрөө', g: 'Триллер', d: '1 ц 39 мин', p: 3900, adult: true,
+      s: 'Хөршийн хаалганы цаанаас сонссон дуу хоолой бүсгүйн амьдралыг өөрчилнө.' },
+    { id: 160, t: 'Цэнхэр гэрэл', g: 'Романтик', d: '1 ц 35 мин', p: 3900, adult: true,
+      s: 'Шөнийн хотоор хамт явсан хоёр хүний ганц шөнийн түүх.' }
   ];
-  var TOP = [178, 176, 175, 177, 174, 172, 173, 170, 168, 3];
+  var SPOT = 187;
+  var TOP = [178, 176, 175, 177, 179, 185, 174, 172, 184, 3];
   var GENRES = ['Романтик', 'Гэр бүл', 'Тулаант', 'Түүхэн', 'Нууцлаг', 'Драм', 'Триллер'];
   var BASE_PLANS = [
     { id: 'w', name: '7 хоног', days: 7, price: 6900, kind: 'vip', note: 'Бүх кино 7 хоног хязгааргүй' },
@@ -132,6 +161,7 @@
     var pr = opts.prog ? progOf(m) : 0;
     return '<a class="card" href="#/' + (opts.prog && a ? 'watch' : 'm') + '/' + m.id + '">' +
       '<div class="ph"><img src="' + poster(m) + '" alt="' + esc(m.t) + '" loading="lazy" decoding="async" width="540" height="965">' + tag +
+      '<span class="hov" aria-hidden="true"><span class="hp">' + ICON.play + '</span><span class="hd">' + m.d + '</span></span>' +
       (pr ? '<span class="prog" aria-label="' + pr + '% үзсэн"><i style="width:' + pr + '%"></i></span>' : '') + '</div>' +
       '<div class="ct">' + esc(m.t) + '</div><div class="cm">' + (opts.prog ? pr + '% үзсэн' : esc(m.g) + ' · ' + money(m.p)) + '</div></a>';
   }
@@ -150,12 +180,21 @@
       '<span class="pd">' + esc(p.note) + '</span><span class="pp">' + money(p.price) + '</span>' +
       '<button class="btn ' + (p.kind === 'adult' ? 'btn-velvet' : 'btn-wave') + ' btn-sm pick" type="button" data-plan="' + p.id + '">Сонгох</button></li>';
   }
-  function priceSec(id) {
-    var vip = plans().filter(function (p) { return p.kind === 'vip'; });
-    return '<div class="price"><div class="pan"><h3>Нэг кино</h3><div class="big">' + money(2900) + '<small>/ 48 цаг</small></div>' +
-      '<p class="mut" style="margin-top:14px">Кино бүр өөрийн үнэтэй. Киноны хуудаснаас «Түрээслэх» дарж төлмөгц эрх шууд нээгдэнэ.</p><a class="btn btn-line" style="margin-top:22px" href="#/movies">Кино сонгох</a></div>' +
-      '<div class="pan"' + (id ? ' id="' + id + '"' : '') + '><h3>Бүх кино · VIP</h3><ul class="plans">' + vip.map(planRow).join('') + '</ul></div></div>';
+  var PLAN_BG = { w: 'img/b176-m.webp', m: 'img/b178-m.webp', q: 'img/b172-m.webp', aw: 'img/m902.webp', am: 'img/m901.webp' };
+  function planCard(p, best) {
+    return '<button type="button" class="pcard' + (best ? ' best' : '') + (p.kind === 'adult' ? ' v' : '') + '" data-plan="' + p.id + '">' +
+      '<img src="' + PLAN_BG[p.id] + '" alt="" loading="lazy">' + (best ? '<span class="ring" aria-hidden="true"></span>' : '') +
+      '<span class="pc-top"><span class="pc-n">' + esc(p.name) + '</span>' + (p.badge || best ? '<span class="badge">' + esc(p.badge || 'Санал болгох') + '</span>' : '') + '</span>' +
+      '<span class="pc-b"><span class="pc-d">' + esc(p.note) + '</span><span class="pc-p">' + money(p.price) + '</span>' +
+      '<span class="pc-per">' + (p.days >= 30 ? 'өдөрт ' + money(Math.round(p.price / p.days)) : '') + '</span>' +
+      '<span class="btn ' + (best ? (p.kind === 'adult' ? 'btn-velvet' : 'btn-wave') : 'btn-glass') + '">Багц сонгох</span></span></button>';
   }
+  function priceSec() {
+    var vip = plans().filter(function (p) { return p.kind === 'vip'; });
+    return '<div class="pcards">' + vip.map(function (p) { return planCard(p, !!p.badge); }).join('') + '</div>' +
+      '<div class="single"><div><b>Зөвхөн нэг кино үзэх үү?</b><span>Кино бүр өөрийн үнэтэй, 48 цаг үзнэ. Киноны хуудаснаас «Түрээслэх» дарна.</span></div><a class="btn btn-line btn-sm" href="#/movies">Кино сонгох</a></div>';
+  }
+  function adultPlans() { var ad = plans().filter(function (p) { return p.kind === 'adult'; }); return '<div class="pcards two">' + ad.map(function (p, i) { return planCard(p, i === 1); }).join('') + '</div>'; }
 
   /* ---------- нүүр ---------- */
   function carousel() {
@@ -166,17 +205,40 @@
     return '<section class="car" aria-label="Онцлох кино">' +
       '<div class="wrap"><div class="car-d" id="carD">' +
         feat.map(function (m, i) {
-          return '<div class="slide' + (i === 0 ? ' on' : '') + (m.banner ? '' : ' pf') + '" aria-hidden="' + (i !== 0) + '"><img src="' + img(m) + '" alt="" ' + (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + '>' +
+          return '<div class="slide' + (i === 0 ? ' on' : '') + (m.banner ? '' : ' pf') + '" aria-hidden="' + (i !== 0) + '"><img class="kb" src="' + img(m) + '" alt="" ' + (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + '>' +
             (m.banner ? '' : '<img class="pfp" src="' + poster(m) + '" alt="" loading="lazy">') +
-            '<div class="txt"><h2>' + esc(m.t) + '</h2><div class="meta"><span>' + esc(m.g) + '</span><span>' + m.d + '</span><span>' + money(m.p) + ' / 48 цаг</span></div>' +
+            '<div class="txt"><span class="flag"><i></i>Онцлох кино</span><h2>' + esc(m.t) + '</h2><div class="meta"><span>' + esc(m.g) + '</span><span>' + m.d + '</span><span>' + money(m.p) + ' / 48 цаг</span></div>' +
             '<p>' + esc(m.s) + '</p><div class="buy"><a class="btn btn-wave" href="#/m/' + m.id + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + ICON.play + 'Одоо үзэх</a>' +
-            '<button class="btn btn-line" type="button" data-trailer="' + m.id + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + ICON.film + 'Трейлер</button></div></div></div>';
+            '<button class="btn btn-glass" type="button" data-trailer="' + m.id + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + ICON.film + 'Трейлер</button></div></div></div>';
         }).join('') +
-        (feat.length > 1 ? '<div class="car-nav"><button class="ar" type="button" data-step="-1" aria-label="Өмнөх">' + ICON.prev + '</button>' + dots() + '<button class="ar" type="button" data-step="1" aria-label="Дараах">' + ICON.next + '</button></div>' : '') +
+        (feat.length > 1 ? '<div class="car-nav"><button class="ar" type="button" data-step="-1" aria-label="Өмнөх">' + ICON.prev + '</button>' + dots() + '<button class="ar" type="button" data-step="1" aria-label="Дараах">' + ICON.next + '</button></div>' +
+          '<div class="thumbs" aria-label="Бусад онцлох">' + feat.map(function (m, i) { return '<button type="button" data-go="' + i + '"' + (i === 0 ? ' aria-current="true"' : '') + ' aria-label="' + esc(m.t) + '"><img src="' + poster(m) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +
       '</div></div>' +
       '<div class="car-m" id="carM">' + feat.map(function (m) {
         return '<a href="#/m/' + m.id + '"' + (m.banner ? '' : ' class="pf"') + '><img src="' + img(m, true) + '" alt="' + esc(m.t) + '"><span class="cap"><span><b>' + esc(m.t) + '</b><small>' + esc(m.g) + ' · ' + m.d + '</small></span><span class="pl">' + ICON.play + '</span></span></a>';
       }).join('') + '</div><div class="car-m-dots">' + dots('m') + '</div></section>';
+  }
+  function spotlight() {
+    var m = byId(SPOT); if (!m || m.hidden || m.adult) return '';
+    return '<section class="sec wrap"><div class="spot"><img src="img/' + m.banner + '.webp" alt="" loading="lazy">' +
+      '<div class="spot-t"><span class="flag"><i></i>Энэ долоо хоногт</span><h2>' + esc(m.t) + '</h2><div class="meta"><span>' + esc(m.g) + '</span><span>' + m.d + '</span><span>' + money(m.p) + ' / 48 цаг</span></div>' +
+      '<p>' + esc(m.s) + '</p><div class="buy"><a class="btn btn-wave" href="#/m/' + m.id + '">' + ICON.play + 'Одоо үзэх</a><button class="btn btn-glass" type="button" data-trailer="' + m.id + '">' + ICON.film + 'Трейлер</button></div></div></div></section>';
+  }
+  function genreTiles() {
+    var gs = GENRES.filter(function (g) { return normal().some(function (m) { return m.g === g; }); });
+    return '<section class="sec wrap"><div class="sec-h"><h2>Төрлөөр үзэх</h2></div><div class="gtiles">' + gs.map(function (g) {
+      var list = normal().filter(function (m) { return m.g === g; }).sort(function (a, b) { return b.id - a.id; });
+      return '<a class="gtile" href="#/movies?g=' + encodeURIComponent(g) + '">' + list.slice(0, 3).map(function (m, i) { return '<img src="' + poster(m) + '" alt="" loading="lazy" class="g' + i + '">'; }).join('') +
+        '<span class="gt"><b>' + g + '</b><small>' + list.length + ' кино</small></span></a>';
+    }).join('') + '</div></section>';
+  }
+  function howSec() {
+    return '<section class="sec wrap"><div class="how"><div class="how-h"><h2>Гурван алхмаар үзнэ</h2><p class="lede">Бүртгэл, төлбөр, үзэх — бүгд утсан дээрээ 1 минутад.</p></div>' +
+      '<ol class="steps">' +
+        '<li><b>Утсаараа нэвтэр</b><span>Анх SMS кодоор, дараа нь 4 оронтой PIN-ээр шууд.</span></li>' +
+        '<li><b>QPay-ээр төл</b><span>Ямар ч банкны аппаар. Төлмөгц эрх автоматаар нээгдэнэ.</span></li>' +
+        '<li><b>Хаанаас ч үз</b><span>Утас, компьютер, зурагт — 2 төхөөрөмж зэрэг. Зогсоосон газраасаа үргэлжлүүлнэ.</span></li>' +
+      '</ol><div class="paylogos" aria-label="Төлбөрийн аргууд"><span>QPay</span><span>Хаан банк</span><span>Голомт</span><span>ХХБанк</span><span>Төрийн банк</span><span>SocialPay</span><span>MonPay</span></div></div></section>';
   }
   function home(promo) {
     var cont = user() ? normal().concat(ageOk() ? adults() : []).filter(function (m) { return access(m) && progOf(m) > 0; }) : [];
@@ -187,12 +249,19 @@
     if (cont.length) html += rowSec('Үргэлжлүүлж үзэх', '#/my', cont.map(function (m) { return card(m, { prog: true }); }).join(''));
     var top = TOP.map(byId).filter(function (m) { return m && !m.hidden && !m.adult; });
     html += rowSec('Топ 10 кино', '#/movies', top.map(rankCard).join(''), 'rank');
-    html += rowSec('Шинээр нэмэгдсэн', '#/new', newest().slice(0, 10).map(card).join(''));
-    ['Романтик', 'Гэр бүл', 'Тулаант', 'Түүхэн'].forEach(function (g) {
+    html += rowSec('Шинээр нэмэгдсэн', '#/new', newest().slice(0, 12).map(function (m) { return card(m); }).join(''));
+    html += spotlight();
+    ['Романтик', 'Гэр бүл'].forEach(function (g) {
       var items = normal().filter(function (m) { return m.g === g; });
-      if (items.length) html += rowSec(g, '#/movies?g=' + encodeURIComponent(g), items.map(function (m) { return card(m); }).join(''));
+      if (items.length >= 5) html += rowSec(g, '#/movies?g=' + encodeURIComponent(g), items.map(function (m) { return card(m); }).join(''));
     });
-    html += '<section class="sec wrap" aria-labelledby="hPrice"><div class="sec-h"><h2 id="hPrice">Нэг кино, эсвэл бүгдийг</h2><a class="more" href="#/packages">Багцын дэлгэрэнгүй →</a></div>' + priceSec() + '</section>';
+    html += genreTiles();
+    ['Тулаант', 'Түүхэн'].forEach(function (g) {
+      var items = normal().filter(function (m) { return m.g === g; });
+      if (items.length >= 5) html += rowSec(g, '#/movies?g=' + encodeURIComponent(g), items.map(function (m) { return card(m); }).join(''));
+    });
+    html += '<section class="sec wrap" aria-labelledby="hPrice"><div class="sec-h"><div><h2 id="hPrice">Бүх киног ' + money(minVip()) + '-өөс</h2><p class="mut" style="margin-top:8px">Нэг багцаар бүх киног хязгааргүй үзнэ. QPay-ээр төлөөд шууд нээгдэнэ.</p></div><a class="more" href="#/packages">Багцын дэлгэрэнгүй →</a></div>' + priceSec() + '</section>';
+    html += howSec();
     if (!promo) html += '<section class="adult-band" aria-labelledby="hAdult"><div class="wrap"><div><h2 id="hAdult"><span class="p">18+</span> кино тусдаа</h2>' +
         '<p class="lede">Насанд хүрэгчдийн кино нүүр хуудас, ерөнхий жагсаалтад харагдахгүй. Тусдаа багцтай бөгөөд нас баталгаажуулсны дараа л нээгдэнэ.</p>' +
         '<a class="btn btn-velvet" href="#/18">18+ хэсэг рүү</a></div>' +
@@ -210,10 +279,10 @@
           var on = k === cur; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on));
           $$('a,button', s).forEach(function (el) { el.tabIndex = on ? 0 : -1; });
         });
-        $$('.dots:not(.m) button', d).forEach(function (b, k) { if (k === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+        $$('.dots:not(.m) button, .thumbs button', d).forEach(function (b) { if (+b.dataset.go === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
       };
       $$('[data-step]', d).forEach(function (b) { b.addEventListener('click', function () { show(cur + (+b.dataset.step)); }); });
-      $$('.dots:not(.m) [data-go]', d).forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.go); }); });
+      $$('.dots:not(.m) [data-go], .thumbs [data-go]', d).forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.go); }); });
       d.addEventListener('mouseenter', function () { paused = true; });
       d.addEventListener('mouseleave', function () { paused = false; });
       d.addEventListener('focusin', function () { paused = true; });
@@ -226,7 +295,13 @@
     if (m && m.firstElementChild) {
       var mCur = function () { var w = m.firstElementChild.getBoundingClientRect().width + 12; return Math.round(m.scrollLeft / w); };
       m.addEventListener('scroll', function () { var c = mCur(); md.forEach(function (b, k) { if (k === c) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }, { passive: true });
-      md.forEach(function (b, k) { b.addEventListener('click', function () { m.scrollTo({ left: m.children[k].offsetLeft - m.offsetLeft - parseFloat(getComputedStyle(m).paddingLeft), behavior: 'smooth' }); }); });
+      var mgo = function (k) { m.scrollTo({ left: m.children[k].offsetLeft - m.offsetLeft - parseFloat(getComputedStyle(m).paddingLeft), behavior: 'smooth' }); };
+      md.forEach(function (b, k) { b.addEventListener('click', function () { mgo(k); }); });
+      var touched = false; m.addEventListener('touchstart', function () { touched = true; }, { passive: true });
+      if (m.children.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) timers.push(setInterval(function () {
+        if (touched || !m.offsetParent || document.visibilityState !== 'visible') return;
+        mgo((mCur() + 1) % m.children.length);
+      }, 5500));
     }
     bindTrailers(); bindPlans();
     if (!user() && !S.get('promoSeen', false)) {
@@ -311,12 +386,14 @@
         '<div class="buy"><a class="btn btn-wave" href="#/watch/' + m.id + '">' + ICON.play + (pr ? 'Үргэлжлүүлэх · ' + pr + '%' : 'Одоо үзэх') + '</a><button class="btn btn-line" type="button" data-trailer="' + m.id + '">' + ICON.film + 'Трейлер</button>' + share + '</div>'
       : '<p class="pricetag"><b>' + money(m.p) + '</b>48 цагийн түрээс</p>' +
         '<div class="buy"><button class="btn ' + (m.adult ? 'btn-velvet' : 'btn-wave') + '" type="button" id="rent">' + ICON.play + 'Түрээслэх</button>' +
-        '<a class="btn btn-line" href="' + (m.adult ? '#/18' : '#/packages') + '">' + (m.adult ? '18+ багцаар үзэх' : 'Багцаар үзэх') + '</a>' +
+        '<a class="btn btn-glass" href="' + (m.adult ? '#/18' : '#/packages') + '">' + (m.adult ? '18+ багцаар үзэх' : 'Багцаар үзэх') + '</a>' +
         '<button class="btn btn-line" type="button" data-trailer="' + m.id + '">' + ICON.film + 'Трейлер</button>' + share + '</div>';
     return '<div class="mvb' + (m.adult ? ' zone' : '') + '">' + bg + '<div class="wrap"><article class="mv">' +
       '<div class="mv-post"><img src="' + poster(m) + '" alt="' + esc(m.t) + '" width="540" height="965"></div>' +
       '<div class="mv-head"><h1>' + esc(m.t) + '</h1><div class="meta"><span>' + esc(m.g) + '</span><span>' + m.d + '</span>' + (m.adult ? '<span class="mark18">18+</span>' : '') + '</div></div>' +
-      '<div class="mv-body"><p class="desc">' + esc(m.s) + '</p>' + buy + '</div></article></div></div>' +
+      '<div class="mv-body"><p class="desc">' + esc(m.s) + '</p>' + buy +
+        '<ul class="facts"><li><b>48 цаг</b><span>түрээсийн хугацаа</span></li><li><b>2</b><span>төхөөрөмж зэрэг</span></li><li><b>HD</b><span>утас, ТВ, компьютер</span></li><li><b>QPay</b><span>төлмөгц шууд нээгдэнэ</span></li></ul>' +
+      '</div></article></div></div>' +
       '<div class="wrap' + (m.adult ? ' zone' : '') + '"><section class="sec"><div class="sec-h"><h2>Төстэй кино</h2></div><div class="row">' + sim.map(function (x) { return card(x); }).join('') + '</div></section></div>';
   }
   function bindMovie(id) {
@@ -346,10 +423,10 @@
   function packages() {
     var ad = plans().filter(function (p) { return p.kind === 'adult'; });
     return '<section class="wrap ph1"><h1>Багц</h1><p class="lede">Нэг багцаар бүх киног хугацаандаа хязгааргүй үзнэ. QPay-ээр төлөөд шууд нээгдэнэ.</p></section>' +
-      '<section class="wrap" style="margin-top:34px">' + priceSec() + '</section>' +
+      '<section class="wrap" style="margin-top:34px">' + priceSec() + '</section>' + howSec() +
       '<section class="adult-band" aria-labelledby="hA2"><div class="wrap">' +
         '<div><h2 id="hA2"><span class="p">18+</span> багц</h2><p class="lede">Зөвхөн насанд хүрэгчдийн кино. Сонгохоос өмнө 18 нас хүрснээ баталгаажуулна.</p></div>' +
-        '<div class="pan v" style="background:#1B1036"><ul class="plans">' + ad.map(planRow).join('') + '</ul></div>' +
+        adultPlans() +
       '</div></section>' +
       '<section class="wrap sec" aria-labelledby="hFaq"><h2 id="hFaq" style="margin-bottom:8px">Түгээмэл асуулт</h2>' + faqHTML(FAQ.slice(0, 4).concat([FAQ[5]])) + '</section>';
   }
@@ -370,7 +447,7 @@
     var ad = plans().filter(function (p) { return p.kind === 'adult'; });
     return '<div class="zone"><section class="wrap ph1"><h1><span style="color:var(--velvet)">18+</span> кино</h1><p class="lede">Энэ хэсгийн кино нүүр хуудас болон «Кинонууд» жагсаалтад харагдахгүй. 18+ багцаар эсвэл нэг бүрчлэн түрээслэж үзнэ.</p></section>' +
       '<section class="wrap" style="margin-top:32px"><div class="grid">' + adults().map(function (m) { return card(m); }).join('') + '</div></section>' +
-      '<section class="wrap sec"><div class="sec-h"><h2>18+ багц</h2></div><div class="pan v" style="background:#1B1036;max-width:720px"><ul class="plans">' + ad.map(planRow).join('') + '</ul></div></section></div>';
+      '<section class="wrap sec"><div class="sec-h"><h2>18+ багц</h2></div><div style="max-width:760px">' + adultPlans() + '</div></section></div>';
   }
   function bindGate() {
     var y = $('#ageYes');
