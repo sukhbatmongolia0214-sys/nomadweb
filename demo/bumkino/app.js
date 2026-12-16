@@ -203,7 +203,7 @@
     var img = function (m, mob) { return m.banner ? 'img/' + m.banner + (mob ? '-m' : '') + '.webp' : poster(m); };
     var dots = function (cls) { return feat.length < 2 ? '' : '<div class="dots ' + (cls || '') + '">' + feat.map(function (m, i) { return '<button type="button" data-go="' + i + '" aria-label="' + (i + 1) + '-р баннер: ' + esc(m.t) + '"' + (i === 0 ? ' aria-current="true"' : '') + '><i></i></button>'; }).join('') + '</div>'; };
     return '<section class="car" aria-label="Онцлох кино">' +
-      '<div class="wrap"><div class="car-d" id="carD">' +
+      '<div class="wrap cw"><div class="car-d" id="carD">' +
         feat.map(function (m, i) {
           return '<div class="slide' + (i === 0 ? ' on' : '') + (m.banner ? '' : ' pf') + '" aria-hidden="' + (i !== 0) + '"><img class="kb" src="' + img(m) + '" alt="" ' + (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + '>' +
             (m.banner ? '' : '<img class="pfp" src="' + poster(m) + '" alt="" loading="lazy">') +
@@ -215,7 +215,7 @@
           '<div class="thumbs" aria-label="Бусад онцлох">' + feat.map(function (m, i) { return '<button type="button" data-go="' + i + '"' + (i === 0 ? ' aria-current="true"' : '') + ' aria-label="' + esc(m.t) + '"><img src="' + poster(m) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +
       '</div></div>' +
       '<div class="car-m" id="carM">' + feat.map(function (m) {
-        return '<a href="#/m/' + m.id + '"' + (m.banner ? '' : ' class="pf"') + '><img src="' + img(m, true) + '" alt="' + esc(m.t) + '"><span class="cap"><span><b>' + esc(m.t) + '</b><small>' + esc(m.g) + ' · ' + m.d + '</small></span><span class="pl">' + ICON.play + '</span></span></a>';
+        return '<a href="#/m/' + m.id + '"' + (m.banner ? '' : ' class="pf"') + '><picture>' + (m.banner ? '<source media="(min-width:600px)" srcset="img/' + m.banner + '-m.webp">' : '') + '<img src="' + poster(m) + '" alt="' + esc(m.t) + '"></picture><span class="cap"><span><b>' + esc(m.t) + '</b><small>' + esc(m.g) + ' · ' + m.d + '</small></span><span class="pl">' + ICON.play + '</span></span></a>';
       }).join('') + '</div><div class="car-m-dots">' + dots('m') + '</div></section>';
   }
   function spotlight() {
@@ -791,9 +791,7 @@
       }).join('') + '</ul><p class="demo">Эрх олгох хэсэг товч дарахад л нээгдэнэ — олон хэрэглэгчтэй үед хуудас гацахгүй.</p>' : '<p class="empty">Утсаар нэвтэрсэн хэрэглэгч алга.</p>';
     } else if (tab === 'settings') {
       var ov = over();
-      body = '<div class="setg"><label class="field" style="margin-top:0"><span class="lbl">Дээд зурвасын текст</span><input class="inp" id="promoTxt" value="' + esc(ov.promo || '') + '" placeholder="' + esc(defaultPromo()) + '"></label>' +
-        '<button class="btn btn-wave btn-sm" type="button" id="promoSave" style="margin-top:10px">Хадгалах</button>' +
-        '<label class="swrow"><span><b>Засварын горим</b><span class="s">Асаавал хэрэглэгчдэд «Түр засвартай» хуудас харагдана, админ хэсэг ажилласаар</span></span><input type="checkbox" class="sw" id="maint"' + (ov.maint ? ' checked' : '') + '></label>' +
+      body = '<div class="setg"><label class="swrow"><span><b>Засварын горим</b><span class="s">Асаавал хэрэглэгчдэд «Түр засвартай» хуудас харагдана, админ хэсэг ажилласаар</span></span><input type="checkbox" class="sw" id="maint"' + (ov.maint ? ' checked' : '') + '></label>' +
         '<div class="swrow"><span><b>Демо өгөгдөл цэвэрлэх</b><span class="s">Захиалга, хэрэглэгч, эрх, өөрчлөлтийг бүгдийг арилгана</span></span><button class="btn btn-line btn-sm" type="button" id="wipe">Цэвэрлэх</button></div></div>';
     }
     return '<section class="wrap ph1 adm"><div class="adm-h"><h1>Админ</h1><span class="pill">Демо</span></div>' +
@@ -876,6 +874,11 @@
 
   /* ---------- header, router ---------- */
   function hdrRefresh() {
+    var vb = $('#vipb'), vu = S.get('plans', {}).vip || 0, now = Date.now();
+    if (vb) {
+      if (user() && vu > now) { vb.classList.add('on'); vb.href = '#/my'; $('#vipt').innerHTML = 'VIP<span class="hide-s"> · ' + Math.ceil((vu - now) / 864e5) + ' хоног</span>'; vb.setAttribute('aria-label', 'VIP идэвхтэй'); }
+      else { vb.classList.remove('on'); vb.href = '#/packages'; $('#vipt').innerHTML = 'VIP<span class="hide-s"> болох</span>'; vb.removeAttribute('aria-label'); }
+    }
     $('#hdrR').innerHTML = user() ? '<a class="btn btn-line btn-sm" href="#/my">Миний</a>' : '<a class="btn btn-wave btn-sm" href="#/login">Нэвтрэх</a>';
   }
   $('#hs').addEventListener('submit', function (e) {
