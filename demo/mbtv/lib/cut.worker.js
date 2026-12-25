@@ -1,4 +1,4 @@
-/* КИНОТВ — нэг постероос автоматаар: дүр салгах, ард талыг нөхөх, хүрээнээс гарах мөр, өнгө.
+/* MBTV — нэг постероос автоматаар: дүр салгах, ард талыг нөхөх, хүрээнээс гарах мөр, өнгө.
    Загвар: IS-Net (Apache-2.0), ONNX Runtime Web (MIT). Зөвхөн админы хөтөч дээр ажиллана, төлбөр, кредитгүй. */
 importScripts('ort.wasm.min.js', 'pop.js?v=6');
 ort.env.wasm.wasmPaths = self.location.href.replace(/[^/]+$/, ''); ort.env.wasm.numThreads = 1;

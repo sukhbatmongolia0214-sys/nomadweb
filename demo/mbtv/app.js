@@ -1,4 +1,4 @@
-/* КИНОТВ — статик демо. Бодит хувилбарт: Supabase (нэвтрэлт, захиалга, RLS), QPay V2, SMS, Bunny Stream (хугацаатай токен). */
+/* MBTV — статик демо. Бодит хувилбарт: Supabase (нэвтрэлт, захиалга, RLS), QPay V2, SMS, Bunny Stream (хугацаатай токен). */
 (() => {
   'use strict';
   let FILMS = window.KTV_FILMS;
@@ -166,7 +166,7 @@
       ? `<div class="cf" id="cf" aria-roledescription="carousel">${hs.map(m => screen(m, { plain: true })).join('')}</div><div class="cfi" id="cfi" aria-live="polite"></div><div class="dots" id="ch">${hs.map((m, i) => `<button type="button" data-i="${i}" aria-label="${esc(T(m))}"><i></i></button>`).join('')}</div>`
       : `<div class="tv" id="tv">${hs.map((m, i) => stage(m, i, `${meta(m)}${m.s ? `<p>${esc(m.s)}</p>` : ''}<div class="go">${cta(m)}${trail(m)}</div>`)).join('')}</div>
       <div class="ch" id="ch" role="group" aria-label="Онцлох кинонууд">${hs.map((m, i) => `<button type="button" data-i="${i}" ${i ? '' : 'aria-current="true"'} aria-label="${esc(T(m))}"><span class="im"><img src="${src(m, 'ps')}" alt="" width="440" height="660"></span><span><b>${esc(T(m))}</b><i></i></span></button>`).join('')}</div>`;
-    return `<h1 class="sr">КИНОТВ. Онлайн кино түрээс, VIP багц</h1>
+    return `<h1 class="sr">MBTV. Онлайн кино түрээс, VIP багц</h1>
     <section class="w" aria-label="Онцлох кино" data-hero>${hero}</section>
     ${cont.length ? `<section class="w sec"><h2>Үргэлжлүүлж үзэх</h2>${row(cont, { prog: true })}</section>` : ''}
     <section class="w sec" data-room="${nw[0].id}"><div class="sh"><h2>Шинэ кино</h2><a class="lk" href="#/movies">Бүх кино</a></div><div class="gr t10">${nw.slice(0, 12).map(m => card(m)).join('')}</div></section>
@@ -363,7 +363,7 @@
   const order = c => orders().find(o => o.code === c);
   const saveOrder = o => { const l = orders(), i = l.findIndex(x => x.code === o.code); if (i > -1) l[i] = o; else l.unshift(o); S.set('orders', l); };
   const pname = p => (p.kind === 'adult' ? '18+ багц, ' : 'VIP багц, ') + p.name;
-  const newCode = () => { let c; do { c = 'КТ-' + Math.floor(1000 + Math.random() * 9000); } while (order(c)); return c; };
+  const newCode = () => { let c; do { c = 'MB-' + Math.floor(1000 + Math.random() * 9000); } while (order(c)); return c; };
   function startPay(o) {
     const u = user();
     if (!u) { S.set('want', o.film ? [o.gift ? 'g' : 'f', o.film.id, o.gift] : ['p', o.plan.id]); toast('Эхлээд нэвтэрнэ үү'); return go('#/login?next=' + encodeURIComponent(o.film ? '/m/' + o.film.id : o.plan.kind === 'adult' ? '/18?b=1' : '/packages')); }
@@ -473,7 +473,7 @@
   /* ---------- админ: кино нэмэх ---------- */
   const DR = 999999; let wk = null, que = [], draft = null, busy = false;
   function work(file, step) {
-    if (!wk) wk = new Worker('lib/cut.worker.js?v=6');
+    if (!wk) wk = new Worker('lib/cut.worker.js?v=10');
     return new Promise((ok, no) => { wk.onmessage = e => { const d = e.data; if (d.done) ok(d.done); else if (d.err) { wk.terminate(); wk = null; no(new Error(d.err)); } else step(d.p, d.t); }; wk.onerror = () => { wk = null; no(new Error('worker')); }; wk.postMessage({ file }); });
   }
   const addPage = () => `<div id="ad0"><label class="dz" id="dz">${I.add}<b>Постероо энд тавь</b><span>Эсвэл дарж сонгоно. Хэд хэдийг зэрэг сонгож болно.</span><input type="file" id="fi" accept="image/*" multiple class="sr"></label><p class="nt">Дүрийг таслах, өнгө сонгох, 3D болгох ажлыг сайт өөрөө хийнэ. Төлбөр, кредит шаардахгүй.</p></div><div id="ad1"></div>`;
@@ -562,7 +562,7 @@
   document.addEventListener('click', e => {
     const s = e.target.closest('[data-save]'), h = e.target.closest('[data-share]');
     if (s) { const id = +s.dataset.save, l = S.get('save', []), has = l.includes(id); S.set('save', has ? l.filter(x => x !== id) : [id, ...l]); s.setAttribute('aria-pressed', String(!has)); if (s.dataset.l) s.innerHTML = has ? I.save + 'Дараа үзэх' : I.saved + 'Хадгалсан'; else { s.classList.toggle('on', !has); s.innerHTML = has ? I.save : I.saved; } toast(has ? 'Жагсаалтаас хаслаа' : '«Дараа үзэх»-д нэмлээ'); }
-    if (h) { const m = film(h.dataset.share), url = location.href.split('#')[0] + '#/m/' + m.id; if (navigator.share && phone.matches) navigator.share({ title: T(m) + ', КИНОТВ', url }).catch(() => {}); else copy(url, 'Холбоос хуулагдлаа'); }
+    if (h) { const m = film(h.dataset.share), url = location.href.split('#')[0] + '#/m/' + m.id; if (navigator.share && phone.matches) navigator.share({ title: T(m) + ', MBTV', url }).catch(() => {}); else copy(url, 'Холбоос хуулагдлаа'); }
     const th = e.target.closest('[data-theme]'); if (th) setTheme(th); if (e.target.closest('[data-pickme]')) pickMe();
     if (e.target.closest('[data-search]')) { e.preventDefault(); search(); }
     if (e.target.closest('[data-msg]')) toast('Бодит сайтад танай Фэйсбүүк хуудасны чат нээгдэнэ');
@@ -604,20 +604,20 @@
     timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; obs.forEach(o => o.disconnect()); obs = [];
     if (keyH) { document.removeEventListener('keydown', keyH); keyH = null; }
     closeDlg(); root.classList.remove('hall');
-    const { p, q } = parse(), app = $('#app'); let x, h, bind = () => {}, k = '', t = 'КИНОТВ';
+    const { p, q } = parse(), app = $('#app'); let x, h, bind = () => {}, k = '', t = 'MBTV';
     lastH = location.hash; document.body.style.overflow = '';
     if (over().maint && p !== '/admin') { h = maint(); bind = () => light(film(CFG.page.admin)); }
-    else if (p === '/' || p === '/promo') { h = home(p === '/promo'); bind = bindHome; k = 'home'; t = 'КИНОТВ, онлайн кино'; }
-    else if (p === '/movies') { h = movies(q); bind = () => bindMovies(q); k = 'movies'; t = 'Кино, КИНОТВ'; }
-    else if ((x = p.match(/^\/m\/(\d+)$/))) { h = movie(+x[1]); bind = () => bindMovie(+x[1]); k = 'movies'; const m = film(x[1]); t = (m ? T(m) : 'Кино') + ', КИНОТВ'; }
-    else if ((x = p.match(/^\/watch\/(\d+)$/))) { h = watch(+x[1]); bind = () => bindWatch(+x[1]); k = 'movies'; const m = film(x[1]); t = (m ? T(m) : 'Үзэх') + ', КИНОТВ'; }
-    else if (p === '/packages') { h = packages(); bind = () => { light(film(CFG.page.pack)); bindPlans(); }; k = 'pack'; t = 'Багц, КИНОТВ'; }
-    else if (p === '/18') { h = adult(); bind = () => { light(film(31)); bindGate(); bindPlans(); if (q.b && $('#b18')) $('#b18').scrollIntoView(); }; k = 'x18'; t = '18+, КИНОТВ'; }
-    else if (p === '/login') { h = login(); bind = () => bindLogin(q); k = 'my'; t = 'Нэвтрэх, КИНОТВ'; if (!q.next || !/^\/(m|18|packages)/.test(q.next)) S.del('want'); }
-    else if (p === '/my') { h = my(); bind = bindMy; k = 'my'; t = 'Миний, КИНОТВ'; }
-    else if ((x = p.match(/^\/pay\/(.+)$/))) { const c = decodeURIComponent(x[1]); h = pay(c); bind = () => bindPay(c); k = 'my'; t = 'Төлбөр, КИНОТВ'; }
-    else if (p === '/help') { h = help(); bind = () => light(film(CFG.page.help)); t = 'Тусламж, КИНОТВ'; }
-    else if (p === '/admin') { h = admin(q); bind = () => bindAdmin(q); t = 'Админ, КИНОТВ'; }
+    else if (p === '/' || p === '/promo') { h = home(p === '/promo'); bind = bindHome; k = 'home'; t = 'MBTV, онлайн кино'; }
+    else if (p === '/movies') { h = movies(q); bind = () => bindMovies(q); k = 'movies'; t = 'Кино, MBTV'; }
+    else if ((x = p.match(/^\/m\/(\d+)$/))) { h = movie(+x[1]); bind = () => bindMovie(+x[1]); k = 'movies'; const m = film(x[1]); t = (m ? T(m) : 'Кино') + ', MBTV'; }
+    else if ((x = p.match(/^\/watch\/(\d+)$/))) { h = watch(+x[1]); bind = () => bindWatch(+x[1]); k = 'movies'; const m = film(x[1]); t = (m ? T(m) : 'Үзэх') + ', MBTV'; }
+    else if (p === '/packages') { h = packages(); bind = () => { light(film(CFG.page.pack)); bindPlans(); }; k = 'pack'; t = 'Багц, MBTV'; }
+    else if (p === '/18') { h = adult(); bind = () => { light(film(31)); bindGate(); bindPlans(); if (q.b && $('#b18')) $('#b18').scrollIntoView(); }; k = 'x18'; t = '18+, MBTV'; }
+    else if (p === '/login') { h = login(); bind = () => bindLogin(q); k = 'my'; t = 'Нэвтрэх, MBTV'; if (!q.next || !/^\/(m|18|packages)/.test(q.next)) S.del('want'); }
+    else if (p === '/my') { h = my(); bind = bindMy; k = 'my'; t = 'Миний, MBTV'; }
+    else if ((x = p.match(/^\/pay\/(.+)$/))) { const c = decodeURIComponent(x[1]); h = pay(c); bind = () => bindPay(c); k = 'my'; t = 'Төлбөр, MBTV'; }
+    else if (p === '/help') { h = help(); bind = () => light(film(CFG.page.help)); t = 'Тусламж, MBTV'; }
+    else if (p === '/admin') { h = admin(q); bind = () => bindAdmin(q); t = 'Админ, MBTV'; }
     else h = none('Хуудас олдсонгүй', 'Холбоос буруу эсвэл хуучирсан байна.', '#/', 'Нүүр хуудас');
     document.title = t; head(); app.innerHTML = (/^\/(admin|watch)/.test(p) ? '' : notes()) + h;
     if (!curL) light(film(CFG.page.help));
