@@ -646,7 +646,7 @@
       if (out || !ok) return; out = true; const a = $('.pw-i .a', pw).getBoundingClientRect(), h = document.createElement('div'); h.className = 'pw-h'; pw.append(h); pw.classList.add('o');
       const W = innerWidth, H = innerHeight, px = v => v.toFixed(1) + 'px', r = a.width * .24;
       const an = h.animate([{ left: px(a.left), top: px(a.top), width: px(a.width), height: px(a.height), borderRadius: px(r) }, { left: px(-W * .06), top: px(-H * .06), width: px(W * 1.12), height: px(H * 1.12), borderRadius: px(Math.min(W, H) * .1) }], { duration: 680, easing: 'cubic-bezier(.6,.02,.2,1)', fill: 'both' });
-      setTimeout(() => { root.classList.remove('wait'); const c = $('.cf .pb[data-o="0"]'); if (c) c.classList.add('pp'); }, 330); an.finished.catch(() => {}).finally(() => pw.remove());
+      setTimeout(() => { root.classList.remove('wait'); const c = $('.cf .pb[data-o="0"]'); if (c) c.classList.add('pp'); }, 330); an.finished.catch(() => {}).finally(() => pw.remove()); setTimeout(() => pw.remove(), 1500);
     };
     const imgs = () => { const l = $$('.st.on img,.cf .pb[data-v] img,.sol img').slice(0, 9); l.forEach(i => { i.loading = 'eager'; }); all += l.length; step(); return Promise.all(l.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(step))); };
     const ready = Promise.all([loadOwn().then(render, render).then(imgs), (document.fonts ? document.fonts.ready : Promise.resolve()).then(step)]).then(step);
