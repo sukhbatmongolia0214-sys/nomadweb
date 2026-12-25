@@ -93,9 +93,11 @@
   }
 
   /* ---------- том дэлгэц: нэг постероос угсарна ---------- */
+  /* хүрээний мөр: толгой хэт өндөр гарч цэс, дээд мөрийг дарахгүй байхаар барина (k = гарах хэмжээний дээд хязгаар) */
+  const lineOf = (m, k) => m.L ? +Math.max(.02, Math.min(m.L, (m.top || 0) + k)).toFixed(4) : 0;
   function stage(m, i, body, tag) {
     const lz = i ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"', h = tag || 'h2';
-    return `<div class="st${i ? '' : ' on'}" data-id="${m.id}" aria-hidden="${!!i}" style="${fr(m)};--L:${m.L};--ar:${m.ar}">
+    return `<div class="st${i ? '' : ' on'}" data-id="${m.id}" aria-hidden="${!!i}" style="${fr(m)};--L:${m.L};--Y:${lineOf(m, .088)};--E:${m.e || 0};--ar:${m.ar}">
       <div class="st-gl"></div><div class="st-sc"><img class="st-bg" src="${src(m, 'g')}" alt="" ${lz}><img class="st-po" src="${src(m, 'p')}" alt="" ${lz}><div class="st-sh"></div></div>
       ${m.L ? `<img class="st-pp" src="${src(m, 't')}" alt="" ${lz}>` : ''}<div class="st-tx"><${h}>${esc(T(m))}</${h}>${body}</div></div>`;
   }
@@ -103,9 +105,9 @@
 
   /* ---------- 3D постер ---------- */
   function screen(m, o) {
-    o = o || {}; const fa = o.fa || .74, need = 1 / fa, vis = (1 - m.L) / m.ar, gap = !o.z && need / vis > 1.13, z = o.z || (gap ? 1.03 : Math.max(1, need / vis).toFixed(3));
-    const pr = o.prog ? prog(m) : 0;
-    return `<span class="pb${gap ? ' gp' : ''}" data-id="${m.id}"${o.at || ''} style="${fr(m)};--L:${m.L};--ar:${m.ar};--z:${z}"><span class="t3"><span class="sc">${gap ? `<img class="bgp" src="${src(m, 'ps')}" alt="" loading="lazy" decoding="async">` : ''}<img class="im" src="${src(m, 'ps')}" alt="" loading="lazy" decoding="async"></span>${m.L ? `<img class="po" src="${src(m, 'ts')}" alt="" loading="lazy" decoding="async">` : ''}${o.in || ''}${pr ? `<span class="pr"><i style="width:${pr}%"></i></span>` : ''}</span></span>`;
+    o = o || {}; const fa = o.fa || .74, need = 1 / fa, Y = lineOf(m, o.z ? .088 : .145), vis = (1 - Y) / m.ar, gap = !o.z && need / vis > 1.042, z = o.z || Math.min(1.04, Math.max(1, need / vis)).toFixed(3);
+    const pr = o.prog ? prog(m) : 0, up = !o.z && !m.L && vis > need ? Math.min(.13, vis / need - 1) : 0; // хавтгай постерыг тайрахгүй, хүрээг нь дээш сунгаж бүтнээр харуулна
+    return `<span class="pb${gap ? ' gp' : ''}" data-id="${m.id}"${o.at || ''} style="${fr(m)};--L:${m.L};--Y:${Y};--E:${m.e || 0};--ar:${m.ar};--z:${z}${m.bt ? ';--bt:' + m.bt : ''}${up ? ';--up:' + up.toFixed(4) : ''}"><span class="t3"><span class="sc"><img class="im" src="${src(m, 'ps')}" alt="" loading="lazy" decoding="async"></span>${m.L ? `<img class="po" src="${src(m, 'ts')}" alt="" loading="lazy" decoding="async">` : ''}${o.in || ''}${pr ? `<span class="pr"><i style="width:${pr}%"></i></span>` : ''}</span></span>`;
   }
   const card = (m, o) => `<a class="pc" href="#/${o && o.prog && access(m) ? 'watch' : 'm'}/${m.id}">${screen(m, o)}<span class="nm">${esc(T(m))}</span><span class="ln"><span>${o && o.prog ? prog(m) + '% үзсэн' : esc(m.g)}</span><span class="n">${o && o.prog ? '' : access(m) ? 'Нээлттэй' : money(m.p)}</span></span></a>`;
   const row = (list, o) => `<div class="rw">${list.map(m => card(m, o)).join('')}</div>`;
@@ -126,7 +128,7 @@
       <span class="fr"></span>${screen(m, { plain: true, z: n > 2 ? (phone.matches ? 1.06 : 1.34) : (phone.matches ? 1.06 : 1) })}
       <span class="tx">${p.best ? '<span class="tg">Санал болгох</span>' : ''}<span class="d h">${esc(p.name)}</span><span class="pz n">${money(p.price)}</span><span class="pd n">өдөрт ${money(Math.round(p.price / p.days))}</span></span></button>`;
   }
-  const artFor = kind => { const l = (kind === 'vip' ? normal() : adults()).filter(m => m.L), own = l.filter(m => m.own).sort((a, b) => b.id - a.id), pick = PLANS.filter(p => p.kind === kind).map(p => film(p.art)).filter(m => m && !m.off); return own.length >= 4 ? own : [...pick, ...l]; };
+  const artFor = kind => { const l = (kind === 'vip' ? normal() : adults()).filter(m => m.L), own = l.filter(m => m.own && m.px && m.px[0] > .1 && m.px[1] < .9).sort((a, b) => b.id - a.id), pick = PLANS.filter(p => p.kind === kind).map(p => film(p.art)).filter(m => m && !m.off); return own.length >= 4 ? own : [...pick, ...l]; };
   const packs = kind => { const l = plans().filter(p => p.kind === kind), a = artFor(kind); return a.length ? `<div class="pks">${l.map((p, i) => pack(p, i, l.length, a)).join('')}</div>` : ''; };
   const single = `<div class="one"><p>Ганц кино үзэх бол багц хэрэггүй. Кино бүр өөрийн үнэтэй, ${RENT_H} цаг нээлттэй.</p><a class="b s" href="#/movies">Кино сонгох</a></div>`;
 
@@ -422,18 +424,23 @@
   const DB = () => new Promise((ok, no) => { const r = indexedDB.open('ktv', 1); r.onupgradeneeded = () => r.result.createObjectStore('films', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const tx = async (mode, fn) => { const d = await DB(); return new Promise((ok, no) => { const t = d.transaction('films', mode), q = fn(t.objectStore('films')); t.oncomplete = () => ok(q && q.result); t.onerror = () => no(t.error); }); };
   const hang = (id, b) => { Object.values(URLS[id] || {}).forEach(u => URL.revokeObjectURL(u)); URLS[id] = {}; Object.keys(b).forEach(k => { if (b[k]) URLS[id][k] = URL.createObjectURL(b[k]); }); };
-  async function loadOwn() { try { const l = await tx('readonly', o => o.getAll()); l.forEach(r => hang(r.id, r.b)); FILMS = window.KTV_FILMS.concat(l.map(r => r.m)); } catch (e) { /* хувийн горимд сан байхгүй */ } }
+  async function loadOwn() { try { const l = await tx('readonly', o => o.getAll()); l.forEach(r => hang(r.id, r.b)); FILMS = window.KTV_FILMS.concat(l.map(r => r.m.v === 2 ? r.m : Object.assign({}, r.m, { L: 0 }))); } catch (e) { /* хувийн горимд сан байхгүй */ } }
 
   /* ---------- админ: кино нэмэх ---------- */
   const DR = 999999; let wk = null, que = [], draft = null, busy = false;
   function work(file, step) {
-    if (!wk) wk = new Worker('lib/cut.worker.js');
+    if (!wk) wk = new Worker('lib/cut.worker.js?v=6');
     return new Promise((ok, no) => { wk.onmessage = e => { const d = e.data; if (d.done) ok(d.done); else if (d.err) { wk.terminate(); wk = null; no(new Error(d.err)); } else step(d.p, d.t); }; wk.onerror = () => { wk = null; no(new Error('worker')); }; wk.postMessage({ file }); });
   }
-  /* хүрээний мөрийг гараар солиход гарах хэсгийг дахин хайчилна */
-  async function strip(c, L, w) { const b = await createImageBitmap(c), W = w || b.width, q = W / b.width, H = Math.max(1, Math.round((L + .07) * b.height * q)), k = document.createElement('canvas'); k.width = W; k.height = H; k.getContext('2d').drawImage(b, 0, 0, b.width, H / q, 0, 0, W, H); return new Promise(r => k.toBlob(r, 'image/webp', .85)); }
   const addPage = () => `<div id="ad0"><label class="dz" id="dz">${I.add}<b>Постероо энд тавь</b><span>Эсвэл дарж сонгоно. Хэд хэдийг зэрэг сонгож болно.</span><input type="file" id="fi" accept="image/*" multiple class="sr"></label><p class="nt">Дүрийг таслах, өнгө сонгох, 3D болгох ажлыг сайт өөрөө хийнэ. Төлбөр, кредит шаардахгүй.</p></div><div id="ad1"></div>`;
+  /* өмнөх хувилбараар орсон постерыг шинэ хэрэгслээр дахин хийнэ */
+  async function redo() {
+    if (busy || draft) return; let l = []; try { l = (await tx('readonly', o => o.getAll())).filter(r => r.m.v !== 2 && r.b && r.b.p); } catch (e) { return; } if (!l.length) return; busy = true;
+    for (const r of l) try { const { col, L, ar, ms, cover, e, bt, top, px, v, ...b } = await work(r.b.p, () => {}), m = Object.assign({}, r.m, { v, L, e, bt, top, px, ar }); await tx('readwrite', o => o.put({ id: r.id, m, b })); hang(r.id, b); FILMS = FILMS.map(x => x.id === r.id ? m : x); } catch (e) { break; }
+    busy = false; if (que.length) next(); else toast('Өмнө оруулсан постеруудыг шинэчиллээ');
+  }
   function bindAdd() {
+    redo();
     const take = l => { l = [...l].filter(f => /^image\//.test(f.type)); if (!l.length) return toast('Зургийн файл сонгоно уу'); que.push(...l); if (!busy && !draft) next(); else { toast(l.length + ' постер дараалалд орлоо'); left2(); } };
     on('#fi', 'change', (e, i) => { take(i.files); i.value = ''; }); const dz = $('#dz');
     ['dragover', 'dragenter'].forEach(x => dz.addEventListener(x, e => { e.preventDefault(); dz.classList.add('ov'); })); ['dragleave', 'drop'].forEach(x => dz.addEventListener(x, e => { e.preventDefault(); dz.classList.remove('ov'); })); dz.addEventListener('drop', e => take(e.dataTransfer.files));
@@ -445,8 +452,8 @@
     const u = URL.createObjectURL(f); bx.innerHTML = `<div class="nw"><div><img src="${u}" alt="Таны постер" style="width:100%;border-radius:28px"></div><div><h2 id="stp">Уншиж байна</h2><div class="pgb"><i style="transform:scaleX(.02)"></i></div><p class="nt">Эхний постерт хэрэгсэл татах тул 1 минут орчим, дараагийнх нь 10–20 секунд болно.</p></div></div>`;
     try {
       const r = await work(f, (p, t) => { const b = $('.pgb i'), h = $('#stp'); if (b) { b.style.transform = `scaleX(${p})`; h.textContent = t; } });
-      const { col, L, ar, ms, cover, ...b } = r, L0 = L || .1;
-      draft = { b, col, L0, m: { id: DR, own: 1, off: 1, n: '', g: GENRES[0], d: '', p: 3900, s: '', room: col[0].room, lit: col[0].lit, L, ar, hero: 1 } }; hang(DR, b);
+      const { col, L, ar, ms, cover, e, bt, top, px, v, ...b } = r;
+      draft = { b, col, L0: L, m: { v, e, bt, top, px, id: DR, own: 1, off: 1, n: '', g: GENRES[0], d: '', p: 3900, s: '', room: col[0].room, lit: col[0].lit, L, ar, hero: 1 } }; hang(DR, b);
     } catch (e) { busy = false; if ($('#ad1')) { $('#ad0').hidden = false; $('#ad1').innerHTML = '<p class="er" style="margin-top:20px">Энэ постерийг боловсруулж чадсангүй. Компьютерийн Chrome дээр дахин оролдоорой.</p>'; } return; }
     busy = false; if ($('#ad1')) form();
   }
@@ -458,8 +465,7 @@
       <div class="f2"><div class="fd"><label for="ag">Төрөл</label><select class="in" id="ag">${GENRES.map(g => `<option${g === m.g ? ' selected' : ''}>${g}</option>`).join('')}</select></div><div class="fd"><label for="ap">Үнэ, ₮</label><input class="in n" id="ap" type="number" min="0" step="100" value="${m.p}"></div></div>
       <div class="fd"><label for="as">Товч агуулга</label><textarea class="in" id="as" maxlength="260">${esc(m.s)}</textarea></div>
       <div class="fd"><span class="lb" id="cl">Өрөөний өнгө</span><div class="sws" role="group" aria-labelledby="cl">${d.col.map((c, i) => `<button type="button" data-c="${i}" aria-pressed="${c.room === m.room}" aria-label="Өнгө ${i + 1}" style="background:${c.room}"></button>`).join('')}</div></div>
-      <div style="margin-top:22px"><label class="st-row"><span><b>Дүр хүрээнээс гарах</b><small>Толгой нь хүрээнээс дээш гарч 3D харагдана</small></span><input type="checkbox" class="sw" id="al"${m.L ? ' checked' : ''}></label>
-      <div class="st-row" id="lr"${m.L ? '' : ' hidden'}><label for="ar" style="flex:none"><b>Хэр их гарах</b></label><input type="range" id="ar" min="5" max="28" step="1" value="${Math.round((m.L || d.L0) * 100)}"></div>
+      <div style="margin-top:22px"><label class="st-row"><span><b>Дүр хүрээнээс гарах</b><small>${d.L0 ? 'Толгой нь хүрээнээс дээш гарч 3D харагдана' : 'Энэ постер дээр толгойнууд захад тулж тайрагдсан тул хавтгай, цэвэрхэн гарна'}</small></span><input type="checkbox" class="sw" id="al"${m.L ? ' checked' : ''}${d.L0 ? '' : ' disabled'}></label>
       <label class="st-row"><span><b>Нүүр хуудасны дээр гаргах</b><small>Том дэлгэцэнд ээлжилж харагдана</small></span><input type="checkbox" class="sw" id="ah"${m.hero ? ' checked' : ''}></label>
       <label class="st-row"><span><b>18+ кино</b><small>Нүүр хуудас, хайлтад гарахгүй</small></span><input type="checkbox" class="sw" id="ax"${m.x ? ' checked' : ''}></label></div>
       <p class="er" id="ae" aria-live="polite"></p><div class="go" style="margin-top:6px"><button class="b" type="button" id="aok">Нийтлэх</button><button class="b s" type="button" id="ano">Болих</button></div><p class="nt" id="qn"></p></div></div>
@@ -468,8 +474,7 @@
     const t = () => { const h = $('#pvs h2'); if (h) h.textContent = m.n || 'Киноны нэр'; };
     on('#an', 'input', (e, i) => { m.n = i.value.trim(); t(); }); on('#ag', 'change', (e, i) => { m.g = i.value; }); on('#ap', 'input', (e, i) => { m.p = Math.max(0, Math.round(+i.value || 0)); }); on('#as', 'input', (e, i) => { m.s = i.value.trim(); });
     on('[data-c]', 'click', (e, b) => { const c = d.col[+b.dataset.c]; m.room = c.room; m.lit = c.lit; $$('[data-c]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); view(); });
-    const cut = async L => { m.L = L; if (L) { d.b.t = await strip(d.b.c, L); d.b.ts = await strip(d.b.c, L, 440); } hang(DR, d.b); view(); };
-    on('#al', 'change', (e, i) => { $('#lr').hidden = !i.checked; cut(i.checked ? +$('#ar').value / 100 : 0); }); let dl; on('#ar', 'input', (e, i) => { clearTimeout(dl); dl = setTimeout(() => cut(+i.value / 100), 90); });
+    on('#al', 'change', (e, i) => { m.L = i.checked ? d.L0 : 0; view(); });
     on('#ah', 'change', (e, i) => { m.hero = i.checked ? 1 : 0; }); on('#ax', 'change', (e, i) => { m.x = i.checked ? 1 : 0; if (m.x) { m.g = '18+'; m.hero = 0; $('#ah').checked = false; } else m.g = $('#ag').value; });
     const off = () => { FILMS = FILMS.filter(x => x.id !== DR); draft = null; if (que.length) next(); else { $('#ad1').innerHTML = ''; $('#ad0').hidden = false; } };
     on('#ano', 'click', off);

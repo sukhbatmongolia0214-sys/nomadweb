@@ -1,6 +1,6 @@
 /* КИНОТВ — нэг постероос автоматаар: дүр салгах, ард талыг нөхөх, хүрээнээс гарах мөр, өнгө.
    Загвар: IS-Net (Apache-2.0), ONNX Runtime Web (MIT). Зөвхөн админы хөтөч дээр ажиллана, төлбөр, кредитгүй. */
-importScripts('ort.wasm.min.js');
+importScripts('ort.wasm.min.js', 'pop.js?v=6');
 ort.env.wasm.wasmPaths = self.location.href.replace(/[^/]+$/, ''); ort.env.wasm.numThreads = 1;
 let ses = null; const S = 1024, W0 = 900;
 const say = (p, t) => postMessage({ p, t });
@@ -38,16 +38,6 @@ function colours(d, w, h) {
   return [top, first, gold, ...Object.values(PAL)].filter((v, i, A) => v && A.indexOf(v) === i);
 }
 
-/* --- хүрээний дээд мөр: хамгийн өндөр толгойн доогуур татна. Дүр сул тасарсан бол гаргахгүй --- */
-function line(m, w, h) {
-  let t = -1; const need = w * .045;
-  for (let y = 0; y < h * .3 && t < 0; y++) { let n = 0; for (let x = 0; x < w; x++) n += m[y * w + x] > 170; if (n >= need) t = y; }
-  if (t < 0) return 0;
-  const q = t / h, L = Math.min(.3, Math.max(.1, q + .08)); if (L - q < .035) return 0;
-  let n = 0, z = 0; for (let y = 0; y < L * h; y++) for (let x = 0; x < w; x++) { const v = m[y * w + x]; if (v > 45) { n++; z += v; } }
-  return n && z / n > 168 && n / (w * L * h) < .93 ? L : 0;
-}
-
 /* --- ард талын зураг: дүрийн оронд эргэн тойрных нь өнгөөр дүүргэнэ --- */
 function plate(src, mask, w, h) {
   const lv = []; let a = cx(src).getImageData(0, 0, w, h).data, r = new Float32Array(w * h * 4);
@@ -71,32 +61,19 @@ onmessage = async e => {
     const md = cx(scaled(mc, w, h)).getImageData(0, 0, w, h).data, m = new Uint8Array(w * h); let cover = 0; for (let i = 0; i < w * h; i++) { m[i] = md[i * 4]; cover += m[i] > 128; } cover /= w * h;
     // бага хэмжээнд мөрийг олно
     const lw = 300, lh = Math.round(lw * h / w), ld = cx(scaled(mc, lw, lh)).getImageData(0, 0, lw, lh).data, lm = new Uint8Array(lw * lh); for (let i = 0; i < lw * lh; i++) lm[i] = ld[i * 4];
-    const L = cover > .06 && cover < .97 ? line(lm, lw, lh) : 0, cut = cx(src).getImageData(0, 0, w, h);
-    // зургийн дээд ирмэгт тулсан толгойг зөөлөн уусгана, сул хэсгийг хатуулна
-    const tp = new Float32Array(w), T = Math.max(2, Math.round(h * .008)); for (let x = 0; x < w; x++) for (let y = 0; y < T; y++) tp[x] = Math.max(tp[x], m[y * w + x] > 90 ? 1 : 0);
-    const R = Math.round(w * .035), ts = new Float32Array(w); for (let x = 0; x < w; x++) { let n = 0, z = 0; for (let k = -R; k <= R; k++) { const j = x + k; if (j >= 0 && j < w) { const g = 1 - Math.abs(k) / (R + 1); n += g; z += g * tp[j]; } } ts[x] = Math.min(1, z / n * 1.25); }
-    for (let y = 0; y < h * .3; y++) { let f = Math.min(1, y / (h * .08)); f = f * f * (3 - 2 * f); for (let x = 0; x < w; x++) { const i = y * w + x, v = m[i] / 255, k = Math.min(1, Math.max(0, (v - .2) / .6)); m[i] = 255 * k * (1 - ts[x] + ts[x] * f); } }
     const pw = 450, ph = Math.round(pw * h / w), pm = cx(scaled(mc, pw, ph)).getImageData(0, 0, pw, ph).data, pk = new Uint8Array(pw * ph); for (let i = 0; i < pw * ph; i++) pk[i] = pm[i * 4];
     const pl = plate(scaled(src, pw, ph), pk, pw, ph);
-    // цайвар дэвсгэрийн цагаан ирмэгийг (halo) арилгана: ирмэг орчмын, дэвсгэртэйгээ ижил өнгөтэй цэгийг тунгалаг болгоно
-    if (L) {
-      const H = Math.round((L + .07) * h), bd = cx(scaled(pl, w, h)).getImageData(0, 0, w, H).data, sd = cut.data, R = 8, W = lw, lH = Math.round(H * lh / h), near = new Uint8Array(W * lH);
-      for (let y = 0; y < lH; y++) for (let x = 0; x < W; x++) { let n = 0; for (let b = -R; b <= R && !n; b++) for (let a = -R; a <= R; a++) { const X = x + a, Y = y + b; if (X >= 0 && X < W && Y >= 0 && Y < lh && a * a + b * b <= R * R && lm[Y * W + X] < 110) { n = 1; break; } } near[y * W + x] = n; }
-      for (let y = 0; y < H; y++) for (let x = 0; x < w; x++) { const i = y * w + x, j = i * 4; if (!m[i] || !near[Math.min(lH - 1, y * lh / h | 0) * W + Math.min(W - 1, x * W / w | 0)]) continue; const lum = bd[j] * .3 + bd[j + 1] * .59 + bd[j + 2] * .11; if (lum < 105) continue; const d = Math.max(Math.abs(sd[j] - bd[j]), Math.abs(sd[j + 1] - bd[j + 1]), Math.abs(sd[j + 2] - bd[j + 2])), k = Math.min(1, Math.max(0, (d - 26) / 44)), f = Math.min(1, (lum - 105) / 50); m[i] *= 1 - f + f * k; }
-    }
-    // мөрнөөс дээш үлдсэн жижиг толбыг арилгана
-    if (L) {
-      const Lh = Math.round((L + .07) * lh), seen = new Uint8Array(lw * Lh), kp = new Uint8ClampedArray(lw * Lh * 4);
-      for (let i = 0; i < lw * Lh; i++) { if (seen[i] || lm[i] < 60) continue; const st = [i], px = []; seen[i] = 1; while (st.length) { const p = st.pop(), x = p % lw; px.push(p); for (const n of [x ? p - 1 : -1, x < lw - 1 ? p + 1 : -1, p >= lw ? p - lw : -1, p < lw * (Lh - 1) ? p + lw : -1]) if (n >= 0 && !seen[n] && lm[n] >= 60) { seen[n] = 1; st.push(n); } } if (px.length > lw * lh * .0035) px.forEach(p => { kp[p * 4 + 3] = 255; }); }
-      const kc = cv(lw, Lh); cx(kc).putImageData(new ImageData(kp, lw, Lh), 0, 0); const H = Math.round(Lh * h / lh), gc = cv(w, H), gx = cx(gc); for (let a = 0; a < 12; a++) gx.drawImage(kc, Math.cos(a / 6 * Math.PI) * 6, Math.sin(a / 6 * Math.PI) * 6, w, H);
-      const gd = gx.getImageData(0, 0, w, H).data; for (let i = 0; i < w * H; i++) m[i] = m[i] * gd[i * 4 + 3] / 255;
-    }
-    for (let i = 0; i < w * h; i++) cut.data[i * 4 + 3] = m[i];
-    const cc = cv(w, h); cx(cc).putImageData(cut, 0, 0);
+    // хүрээнээс гарах дүрийг сонгож, цэвэр тасалбар гаргана (lib/pop.js)
+    const sd = cx(src).getImageData(0, 0, w, h).data, ok = cover > .04 && cover < .97, B = POP.build(sd, m, w, h, ok ? lm : lm.fill(0), lw, lh, w / h), { L, E, S: st, a, yL } = B;
+    const put = (d, W, H) => { const c = cv(W, H); cx(c).putImageData(new ImageData(d, W, H), 0, 0); return c; }, tc = L ? put(st.d, w, st.h) : null;
+    // хулгана дээгүүр явахад урагш гарах бүтэн дүр: мөрнөөс дээш зөвхөн сонгосон толгой, доош зөөлөн захтай
+    let cc = null; if (L) { const d = new Uint8ClampedArray(w * (E + h) * 4), z = w * .05; for (let y = -E; y < h; y++) for (let x = 0; x < w; x++) { const o = ((y + E) * w + x) * 4; if (y < yL) { d[o] = st.d[o]; d[o + 1] = st.d[o + 1]; d[o + 2] = st.d[o + 2]; d[o + 3] = st.d[o + 3]; } else { const i = y * w + x; d[o] = sd[i * 4]; d[o + 1] = sd[i * 4 + 1]; d[o + 2] = sd[i * 4 + 2]; d[o + 3] = a[i] * 255 * Math.min(1, x / z, (w - 1 - x) / z, (h - y) / (h * .1)); } } cc = put(d, w, E + h); }
+    // постер картнаасаа богино бол доод талыг нь өөрийнх нь өнгөөр үргэлжлүүлнэ
+    const bt = [0, 0, 0], y0 = Math.round(h * .96); for (let y = y0; y < h; y++) for (let x = 0; x < w; x++) for (let k = 0; k < 3; k++) bt[k] += sd[(y * w + x) * 4 + k]; const bh = '#' + bt.map(v => Math.round(v / ((h - y0) * w) * .8).toString(16).padStart(2, '0')).join('');
     const sm = scaled(src, 120, Math.round(120 * h / w)), col = colours(cx(sm).getImageData(0, 0, sm.width, sm.height).data, sm.width, sm.height);
     say(.95, 'Хадгалж байна');
-    const strip = q => { const H = Math.max(1, Math.round((L + .07) * h * q)), k = cv(Math.round(w * q), H); if (L) cx(k).drawImage(cc, 0, 0, w, H / q, 0, 0, k.width, H); return k; };
-    const out = { ar: +(w / h).toFixed(4), L: +L.toFixed(4), cover: +cover.toFixed(3), col, ms: Math.round(performance.now() - t0), p: await blob(src, .84), ps: await blob(scaled(src, 440, Math.round(440 * h / w)), .8), c: await blob(cc, .86), cs: await blob(scaled(cc, 440, Math.round(440 * h / w)), .8), t: L ? await blob(strip(1), .86) : null, ts: L ? await blob(strip(440 / w), .84) : null, g: await blob(scaled(scaled(scaled(pl, 90, Math.round(90 * h / w)), 22, Math.round(22 * h / w)), 200, Math.round(200 * h / w)), .8) };
+    const hw = (c, W) => scaled(c, W, Math.round(W * c.height / c.width));
+    const out = { v: 2, ar: +(w / h).toFixed(4), L: +L.toFixed(4), e: +B.e.toFixed(4), top: L ? +Math.min(...B.P.good.map(c => c.top)).toFixed(4) : 0, bt: bh, px: L ? [+(Math.min(...B.P.good.map(c => c.x0)) / lw).toFixed(3), +((Math.max(...B.P.good.map(c => c.x1)) + 1) / lw).toFixed(3)] : [0, 1], cover: +cover.toFixed(3), col, ms: Math.round(performance.now() - t0), p: await blob(src, .84), ps: await blob(hw(src, 440), .8), cs: L ? await blob(hw(cc, 440), .8) : null, t: L ? await blob(tc, .88) : null, ts: L ? await blob(hw(tc, 440), .86) : null, g: await blob(scaled(scaled(scaled(pl, 90, Math.round(90 * h / w)), 22, Math.round(22 * h / w)), 200, Math.round(200 * h / w)), .8) };
     postMessage({ done: out });
   } catch (x) { postMessage({ err: String(x && x.message || x) }); }
 };
